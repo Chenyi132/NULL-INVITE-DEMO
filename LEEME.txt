@@ -1,0 +1,10 @@
+INVITE.null + NULL: THE CORRUPTION (Forge 1.20.1) - sin compilar ni probar
+
+HISTORIA
+1. Entras y aparece Alix (/alix ayuda, madera, piedra, hierro, diamante, ataca, sigue, quieta, inventario).
+2. Minuto 8: "I will Invite a friend" y entra null (2 min tranquilo, 3 min hostil).
+3. Despues avanzan las 5 fases de corrupcion (15 min cada una, configurable).
+
+PRUEBAS (con trucos): /null fase 0-4, /null aparece
+OJO: muestra tu IP local en pantalla, tapala al editar. La corrupcion no se deshace.
+COMPILAR: sube todo a GitHub y descarga el .jar en Actions > Artifacts.

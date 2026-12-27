@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="nullmod"
+version="0.1.0"
+displayName="NULL: THE CORRUPTION"
+description="Terror psicologico y corrupcion progresiva."
+[[mods]]
+modId="alixmod"
+version="1.0.0"
+displayName="INVITE.null"
+description="null muestra en tu pantalla tu IP local y nombres de tus juegos de Steam. No envia ni guarda nada."
