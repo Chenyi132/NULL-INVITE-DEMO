@@ -86,7 +86,7 @@ public class AlixMod {
             data.invited = true;
             data.countdown = 100;
             data.setDirty();
-            broadcast(level.getServer(), "<Alix> I will Invite a friend");
+            broadcast(level.getServer(), "<Alix> Voy a invitar a un amigo");
         }
         if (data.countdown > 0) {
             data.countdown--;
@@ -96,7 +96,7 @@ public class AlixMod {
                 NullEntity n = NULL.get().create(level);
                 n.moveTo(p.getX() + 4, p.getY(), p.getZ() + 4, 0, 0);
                 level.addFreshEntity(n);
-                broadcast(level.getServer(), "§enull joined the game");
+                broadcast(level.getServer(), "§enull se ha unido a la partida");
             }
         }
     }
@@ -117,7 +117,7 @@ public class AlixMod {
             data.alix = alix.getUUID();
             data.setDirty();
             p.serverLevel().addFreshEntity(alix);
-            broadcast(p.server, "§eAlix joined the game");
+            broadcast(p.server, "§eAlix se ha unido a la partida");
         }
         switch (order) {
             case "ven" -> {

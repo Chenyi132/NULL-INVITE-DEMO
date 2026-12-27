@@ -37,6 +37,11 @@ public class HorrorEvents {
                             NullData.get(c.getSource().getServer()).setPhase(IntegerArgumentType.getInteger(c, "n"));
                             return 1;
                         })))
+                .then(Commands.literal("brote").executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    burst(p.serverLevel(), p, 4);
+                    return 1;
+                }))
                 .then(Commands.literal("aparece").executes(c -> {
                     appear(c.getSource().getPlayerOrException());
                     return 1;
@@ -64,6 +69,8 @@ public class HorrorEvents {
                         p.getX(), p.getY() + 1, p.getZ(), phase * 4, 6, 2, 6, 0.01);
             }
             if (phase == 0) continue;
+            // brote de corrupcion: de media cada 5 minutos a partir de la fase 2
+            if (phase >= 2 && level.random.nextInt(300) == 0) burst(level, p, phase);
             int wait = NEXT.merge(p.getUUID(), -1, Integer::sum);
             if (wait <= 0) {
                 if (NEXT.get(p.getUUID()) == 0) randomEvent(level, p, phase);
@@ -85,6 +92,16 @@ public class HorrorEvents {
             }
             default -> appear(p);
         }
+    }
+
+    private static void burst(ServerLevel level, ServerPlayer p, int phase) {
+        if (!NullConfig.CORRUPTION.get()) return;
+        Corruption.spread(level, p.blockPosition(), phase * 150);
+        level.sendParticles(p, ParticleTypes.SQUID_INK, false,
+                p.getX(), p.getY() + 1, p.getZ(), 200, 8, 2, 8, 0.05);
+        p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 160));
+        sound(p, SoundEvents.WARDEN_ROAR, 0.5f);
+        p.sendSystemMessage(Component.literal("§4<NULL> tu mundo ahora es mio"));
     }
 
     private static void sound(ServerPlayer p, SoundEvent sound, float pitch) {

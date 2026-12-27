@@ -32,11 +32,11 @@ public class CreepyMessages {
 
         if (++ticks % 160 != 0) return;
         String msg = switch (step++ % 5) {
-            case 0 -> "I can see you, " + mc.player.getName().getString();
+            case 0 -> "Puedo verte, " + mc.player.getName().getString();
             case 1 -> "Tu IP: " + localIp();
             case 2 -> "Tu PC usa " + System.getProperty("os.name") + "...";
             case 3 -> steam();
-            default -> "Don't look behind you.";
+            default -> "No mires detras de ti.";
         };
         mc.player.displayClientMessage(Component.literal("§4<null> " + msg), false);
     }
@@ -71,7 +71,7 @@ public class CreepyMessages {
                 } catch (Exception ignored) { }
             }
         }
-        if (games.isEmpty()) return "You can't hide your games from me.";
+        if (games.isEmpty()) return "No puedes esconderme tus juegos.";
         Collections.shuffle(games);
         return "He visto tus juegos: " + String.join(", ", games.subList(0, Math.min(3, games.size())));
     }

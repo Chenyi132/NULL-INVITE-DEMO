@@ -112,7 +112,7 @@ public class NullEntity extends Monster {
         }
         if (tickCount % 200 == 0) p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100));
         if (age > END) {
-            AlixMod.broadcast(server.getServer(), "§enull left the game");
+            AlixMod.broadcast(server.getServer(), "§enull ha abandonado la partida");
             discard();
         }
     }
